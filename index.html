@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Spynet Shop</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #111;
+    }
+
+    header {
+      background: white;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    header p {
+      color: #666;
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 19px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: white;
+      padding: 18px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      min-height: 105px;
+    }
+
+    .card p {
+      color: #666;
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .card strong {
+      font-size: 21px;
+    }
+
+    .section {
+      background: white;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      background: white;
+      color: #111;
+      border: 1px solid #999;
+      border-radius: 7px;
+      padding: 12px;
+      width: 100%;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>SPYNET SHOP</h1>
+    <p>Independent Shop Management System</p>
+  </header>
+
+  <h2>Owner Dashboard</h2>
+
+  <div class="dashboard">
+
+    <div class="card">
+      <p>Total Products</p>
+      <strong id="products">0</strong>
+    </div>
+
+    <div class="card">
+      <p>Total Sales</p>
+      <strong>MK 0</strong>
+    </div>
+
+    <div class="card">
+      <p>Total Expenses</p>
+      <strong>MK 0</strong>
+    </div>
+
+    <div class="card">
+      <p>Net Profit</p>
+      <strong>MK 0</strong>
+    </div>
+
+  </div>
+
+  <div class="section">
+    <h2>Shop Management</h2>
+
+    <button onclick="showMessage('Products')">
+      Manage Products
+    </button>
+
+    <button onclick="showMessage('Inventory')">
+      Manage Inventory
+    </button>
+
+    <button onclick="showMessage('Sales')">
+      Record Sales
+    </button>
+
+    <button onclick="showMessage('Expenses')">
+      Record Expenses
+    </button>
+
+    <button onclick="showMessage('Reports')">
+      View Reports
+    </button>
+
+    <button onclick="showMessage('Backup and Restore')">
+      Backup and Restore
+    </button>
+  </div>
+
+  <div class="section">
+    <h2>Profit Allocation</h2>
+    <p>Investment: 60%</p>
+    <p>Emergency Reserve: 20%</p>
+    <p>Expenses Fund: 20%</p>
+    <p><small>Allocation will be calculated from net profit.</small></p>
+  </div>
+
+  <footer>
+    SPYNET SHOP © 2026
+    <br>
+    The future is ours.
+  </footer>
+
+  <script>
+    function showMessage(section) {
+      alert(section + " module will be developed in the next steps.");
+    }
+  </script>
+
+</body>
+</html>
