@@ -225,6 +225,36 @@ async function openProducts() {
   
     
       
+<section>
+    <h2>Spynet Shop Inventory</h2>
 
+    <button onclick="viewProducts()">
+        View Products and Stock
+    </button>
+
+    <div id="products"></div>
+</section>
+
+<script>
+async function viewProducts() {
+    const products = await window.SpynetDB.getProducts();
+
+    const display = document.getElementById("products");
+
+    if (!products || products.length === 0) {
+        display.innerHTML = "<p>No products registered yet.</p>";
+        return;
+    }
+
+    display.innerHTML = products.map(product => `
+        <div>
+            <h3>${product.name}</h3>
+            <p>Buying Price: MK ${product.buyingPrice}</p>
+            <p>Selling Price: MK ${product.sellingPrice}</p>
+            <p>Stock: ${product.quantity}</p>
+        </div>
+    `).join("");
+}
+<script>
 </body>
 </html>
