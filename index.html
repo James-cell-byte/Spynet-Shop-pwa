@@ -130,9 +130,11 @@
   <div class="section">
     <h2>Shop Management</h2>
 
-    <button onclick="showMessage('Products')">
-      Manage Products
+    <button onclick="openProducts()">
+  Manage Products
     </button>
+    
+  
 
     <button onclick="showMessage('Inventory')">
       Manage Inventory
@@ -170,9 +172,43 @@
   </footer>
 <script src="./database.js"></script>
 <script>
-  function showMessage(section) {
-    alert(section + " module will be developed in the next steps.");
+async function openProducts() {
+  const name = prompt("Enter product name:");
+  if (!name || !name.trim()) return;
+
+  const buyingPrice = Number(prompt("Enter buying price (MK):"));
+  if (!Number.isFinite(buyingPrice) || buyingPrice <= 0) {
+    alert("Invalid buying price.");
+    return;
   }
+
+  const sellingPrice = Number(prompt("Enter selling price (MK):"));
+  if (!Number.isFinite(sellingPrice) || sellingPrice <= 0) {
+    alert("Invalid selling price.");
+    return;
+  }
+
+  const quantity = Number(prompt("Enter opening stock quantity:"));
+  if (!Number.isInteger(quantity) || quantity < 0) {
+    alert("Invalid stock quantity.");
+    return;
+  }
+
+  try {
+    await window.SpynetDB.addProduct({
+      name,
+      buyingPrice,
+      sellingPrice,
+      quantity
+    });
+
+    alert("Product saved successfully!");
+  } catch (error) {
+    alert("Could not save product: " + error.message);
+  }
+  }
+    
+  
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
