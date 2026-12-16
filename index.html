@@ -259,6 +259,26 @@ async function viewProducts() {
         </div>
     `).join("");
 }
-<script>
+async function openInventory() {
+    try {
+        const products = await window.spynetDB.getProducts();
+
+        document.getElementById("products").style.display = "none";
+        document.getElementById("inventory").style.display = "block";
+
+        document.getElementById("inventoryList").innerHTML =
+            products.map(product => `
+                <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+                    <h3>${product.name}</h3>
+                    <p>Buying Price: ${product.buyingPrice}</p>
+                    <p>Selling Price: ${product.sellingPrice}</p>
+                    <p>Available Quantity: ${product.quantity}</p>
+                </div>
+            `).join("");
+    } catch (error) {
+        alert("Could not load inventory: " + error);
+    }
+  }
+  <script>
 </body>
 </html>
