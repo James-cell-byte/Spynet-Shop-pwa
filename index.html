@@ -263,7 +263,8 @@ async function viewProducts() {
 }
 async function openInventory() {
     try {
-        const products = await window.SpynetDB.getProducts();
+   alert("Inventory function is running!");   
+      const products = await window.SpynetDB.getProducts();
 
         document.getElementById("products").style.display = "none";
         document.getElementById("inventory").style.display = "block";
